@@ -1,6 +1,7 @@
 //front/src/app/services/auth.service.ts
 import { HttpClient, HttpHeaders, HttpRequest } from '@angular/common/http';
-import { Injectable, OnInit } from '@angular/core';
+import { Inject, Injectable, OnInit, PLATFORM_ID } from '@angular/core'; // Importar Inject y PLATFORM_ID
+import { isPlatformBrowser } from '@angular/common'; // Importar isPlatformBrowser
 import { Observable, catchError, map, of, tap } from 'rxjs';
 import { environment } from '../../environments/environment.development';
 
@@ -11,9 +12,15 @@ import { User } from '../models/user.model';
 })
 export class AuthService implements OnInit {
 
+  private isBrowser: boolean; // Añadir propiedad para verificar si es navegador
+
   constructor(
-    private http: HttpClient
-  ) { }
+    private http: HttpClient,
+    @Inject(PLATFORM_ID) private platformId: Object // Inyectar PLATFORM_ID
+  ) {
+    this.isBrowser = isPlatformBrowser(this.platformId); // Inicializar isBrowser
+    this.token = this.isBrowser ? localStorage.getItem('token') : null; // Inicializar token aquí
+  }
 
   isToken: boolean = false;
 
@@ -21,7 +28,7 @@ export class AuthService implements OnInit {
   private currentUser: User | null = null;
   private newImage: Boolean = false;
   public avatarUrl: string = '';
-  public token: string | null = localStorage.getItem('token');
+  public token: string | null;
 
 
   addAuthHeader(headers: HttpHeaders): HttpHeaders {
@@ -53,7 +60,9 @@ export class AuthService implements OnInit {
 
   //TOKEN
   saveToken(token: string): void {
-    localStorage.setItem('token', token);
+    if (this.isBrowser) {
+      localStorage.setItem('token', token);
+    }
     this.isToken = true;
     this.currentUser = this.decodeToken(token);
     console.log(this.decodeToken(token), 'tokean decodeado');
@@ -62,7 +71,12 @@ export class AuthService implements OnInit {
     this.token = token;
   }
   getToken(): string | null {
-    this.token = localStorage.getItem('token');
+    let currentToken: string | null = null;
+    if (this.isBrowser) {
+      currentToken = localStorage.getItem('token');
+    }
+    this.token = currentToken;
+
     if (!this.token) {
       this.token = null;
       this.removeToken();
@@ -70,14 +84,16 @@ export class AuthService implements OnInit {
       this.isToken = false;
     } else {
       if (!this.newImage) {
-        let decoded = this.decodeToken(localStorage.getItem("token")!)
+        let decoded = this.decodeToken(this.token);
         this.avatarUrl = decoded?.profileImage!
       }
     }
     return this.token;
   }
   removeToken(): void {
-    localStorage.removeItem('token');
+    if (this.isBrowser) {
+      localStorage.removeItem('token');
+    }
     this.avatarUrl = '';
     this.token = null;
     this.currentUser = null;
@@ -85,7 +101,9 @@ export class AuthService implements OnInit {
   }
 
   setToken(token: string) {
-    localStorage.setItem('token', token);
+    if (this.isBrowser) {
+      localStorage.setItem('token', token);
+    }
     this.currentUser = this.decodeToken(token);
     console.log(this.decodeToken(token), 'tokean decodeado');
     this.avatarUrl = this.currentUser?.profileImage || '';

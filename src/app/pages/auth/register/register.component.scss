@@ -1,21 +1,45 @@
 .container {
   max-width: 700px;
-  padding: 3em;
+  margin: auto;
+  display: flex; /* Usar flexbox */
+  flex-direction: column; /* Alinear elementos en columna */
+  justify-content: center; /* Centrar verticalmente */
+  align-items: center; /* Centrar horizontalmente */
+  height: 90vh;
 
   form {
     position: relative;
-    padding: 1em;
-    border: 2px solid #212529;
-    box-shadow: 5px 0px 18px 0 rgb(68, 2, 2);
-    background-color: rgb(224, 220, 216);
+    padding: 1em 2em;
+    border: 2px solid chocolate; /* Ajustado a color chocolate */
+    box-shadow: 5px 0px 18px 0 rgba(210, 105, 30, 0.5); /* Sombra ajustada a chocolate */
+    background-color: #212121; /* Fondo oscuro para que coincida con el tema */
+    color: whitesmoke; /* Color de texto claro */
+    margin: 2em auto; /* Ajustar margen superior e inferior */
 
     label {
-      color: rgb(68, 2, 2);
-      margin-left: 1em;
+      color: chocolate; /* Color de las etiquetas */
     }
 
+    input {
+      background-color: #333; /* Fondo de input oscuro */
+      color: whitesmoke; /* Texto de input claro */
+      border: 1px solid chocolate; /* Borde de input chocolate */
+    }
+
+    button{
+      background-color: chocolate; /* Botón color chocolate */
+      color: whitesmoke; /* Texto de botón claro */
+      border: none;
+      margin-top: 1.5em;
+      padding: 0.7em 1.5em;
+      border-radius: 5px;
+      cursor: pointer;
+      display: block; /* Asegurar que el botón sea un bloque para aplicar margin: auto */
+      margin-left: auto; /* Centrar el botón */
+      margin-right: auto; /* Centrar el botón */
+    }
     button:hover {
-      background-color: rgb(68, 2, 2);
+      background-color: rgb(180, 90, 20); /* Tono más oscuro al pasar el ratón */
     }
   }
 }

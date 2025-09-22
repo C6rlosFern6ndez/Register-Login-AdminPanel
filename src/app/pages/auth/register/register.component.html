@@ -11,39 +11,43 @@
       <div class="row">
         <!--NOMBRE-->
         <div class="form-floating col-md-6 d-inline-block margin-left">
+          <label for="floatingName">Name</label>
+          <br>
           <input type="text" class="form-control" id="floatingName" placeholder="name"
           formControlName="name">
-          <label for="floatingName">Name</label>
         </div>
         <!--NICK-->
         <div class=" col-md-6 form-floating d-inline-block">
+          <label for="floatingNick">Nick-Name</label>
+          <br>
           <input type="text" class="form-control" id="floatingNick" placeholder="nick-name"
             formControlName="nick">
-          <label for="floatingNick">Nick-Name</label>
         </div>
       </div>
 
       <div class="row">
         <!--EMAIL-->
         <div class="form-floating">
+          <label for="floatingInput">Email</label>
+          <br>
           <input type="email" class="form-control" id="floatingInput" placeholder="name@example.com"
             formControlName="email">
-          <label for="floatingInput">Email</label>
         </div>
       </div>
 
       <div class="row">
         <!--PASSWORD-->
         <div class="form-floating password input__wrapper">
+          <label class="input__label" for="floatingPassword">Password</label>
+          <br>
           <input type="password" class="form-control input__field" id="floatingPassword" placeholder="Password"
             formControlName="password">
             <img class="icon-password" src="assets/img/eye-off.svg" alt=""
             (click)="changeVisibilityPassword()">
-          <label class="input__label" for="floatingPassword">Password</label>
         </div>
       </div>
 
-      <button class="btn btn-dark w-100 py-2" type="submit"
+      <button class="btn btn-dark py-2" type="submit"
       [disabled]="!registerForm.valid"
       >Registrarse</button>
     </form>
